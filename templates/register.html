@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="form">
+  <div class="title">Create Account</div>
+  <div class="subtitle">Register to access crop advisory services</div>
+  <form method="POST">
+    <div class="field">
+      <label>Username</label>
+      <input type="text" name="username" required placeholder="Choose a username">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" name="password" required placeholder="Choose a password">
+    </div>
+    <div class="submit">
+      <button class="btn btn-primary-green" type="submit">Register</button>
+    </div>
+  </form>
+  <div style="margin-top:16px; text-align: center; color: var(--muted); font-size: 14px;">
+    Already have an account? <a href="/" style="color: var(--primary-green); text-decoration: none; font-weight: 600;">Login</a>
+  </div>
+</div>
+{% endblock %}

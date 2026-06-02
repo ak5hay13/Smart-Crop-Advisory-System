@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Crop Advisor{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+  <div class="form-container">
+    <div class="form-header">
+      <div class="form-header-icon green">🌾</div>
+      <div>
+        <h1 class="form-title">Crop Advisor</h1>
+        <p class="form-subtitle">Enter field parameters to get a crop recommendation.</p>
+      </div>
+    </div>
+    <form method="POST">
+      <div class="field">
+        <label>Soil Nutrients</label>
+        <div class="form-grid">
+          <div class="field">
+            <label>Nitrogen (N)</label>
+            <input type="number" name="N" min="0" max="140" required placeholder="90">
+          </div>
+          <div class="field">
+            <label>Phosphorous (P)</label>
+            <input type="number" name="P" min="5" max="145" required placeholder="42">
+          </div>
+          <div class="field">
+            <label>Potassium (K)</label>
+            <input type="number" name="K" min="5" max="205" required placeholder="43">
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Environment</label>
+        <div class="form-grid">
+          <div class="field">
+            <label>Temperature (°C)</label>
+            <input type="number" step="0.1" name="temperature" min="8" max="44" required placeholder="20.8">
+          </div>
+          <div class="field">
+            <label>Humidity (%)</label>
+            <input type="number" step="0.1" name="humidity" min="14" max="100" required placeholder="82">
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Soil & Rain</label>
+        <div class="form-grid">
+          <div class="field">
+            <label>Soil pH Level</label>
+            <input type="number" step="0.1" name="ph" min="3.5" max="9.9" required placeholder="6.5">
+          </div>
+          <div class="field">
+            <label>Rainfall (mm)</label>
+            <input type="number" step="0.1" name="rainfall" min="20" max="300" required placeholder="202">
+          </div>
+        </div>
+      </div>
+      <div class="submit">
+        <button class="btn btn-primary-green" type="submit">Get Recommendation</button>
+      </div>
+    </form>
+  </div>
+
+  <div>
+    <div class="result-card">
+      <div class="label">
+        <span class="dot green"></span> RECOMMENDED CROP
+      </div>
+      {% if result %}
+        <div class="value">{{ result }}</div>
+        <p class="desc">Based on current nutrient levels and environmental conditions.</p>
+      {% else %}
+        <div class="value">—</div>
+        <p class="desc">Enter your field details and click 'Get Recommendation' to see which crop is best.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}AgriMed{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<header class="navbar">
+  <div class="nav-left">
+    <a class="brand" href="/dashboard">
+      <span class="brand-icon">🌱</span> AgriMed
+    </a>
+  </div>
+  <nav class="nav-right">
+    {% if session.get('user') %}
+      <a href="/dashboard">Dashboard</a>
+      <a href="/crop">Crop Advisor</a>
+      <a href="/yield">Yield</a>
+      <a href="/fertilizer">Fertilizer</a>
+      
+      <a class="btn-logout" href="/">Logout</a>
+    {% else %}
+      <a href="/">Login</a>
+      <a class="btn-register" href="/register">Register</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">
+  <div>© 2026 AgriMed Agriculture. Empowering farmers with data.</div>
+</footer>
+</body>
+</html>

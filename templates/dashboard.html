@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="dashboard-header">
+  <div class="dashboard-icon">🌱</div>
+  <div>
+    <h1 class="dashboard-title">Smart Agriculture Dashboard</h1>
+    <p class="dashboard-subtitle">Welcome to AgriMed. Smart tools to optimize your farming decisions</p>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-icon green">🌾</div>
+    <h3>Crop Recommendation</h3>
+    <p>Get crop suggestions to determine what crop is best to plant in your field.</p>
+    <a class="btn btn-primary-green" href="/crop">Launch Tool</a>
+  </div>
+
+  <div class="card">
+    <div class="card-icon blue">🧪</div>
+    <h3>Fertilizer Advisor</h3>
+    <p>Get fertilizer recommendations tailored to your crop and soil.</p>
+    <a class="btn btn-primary-blue" href="/fertilizer">Launch Tool</a>
+  </div>
+
+  <div class="card">
+    <div class="card-icon orange">📊</div>
+    <h3>Yield Estimation</h3>
+    <p>Estimate your crop yield with historical and input data.</p>
+    <a class="btn btn-primary-orange" href="/yield">Launch Tool</a>
+  </div>
+</div>
+{% endblock %}

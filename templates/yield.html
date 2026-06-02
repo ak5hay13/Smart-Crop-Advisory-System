@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% block title %}Yield Estimation{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+  <div class="form-container">
+    <div class="form-header">
+      <div class="form-header-icon orange">📊</div>
+      <div>
+        <h1 class="form-title">Yield Estimation</h1>
+        <p class="form-subtitle">Predict your harvest quantity based on historical agricultural data for your region.</p>
+      </div>
+    </div>
+    <form method="POST">
+      <div class="form-grid">
+        <div class="field">
+          <label>Region (State)</label>
+          <select name="state" required>
+            <option>Andhra Pradesh</option>
+            <option>Arunachal Pradesh</option>
+            <option>Assam</option>
+            <option>Bihar</option>
+            <option>Chhattisgarh</option>
+            <option>Delhi</option>
+            <option>Goa</option>
+            <option>Gujarat</option>
+            <option>Haryana</option>
+            <option>Himachal Pradesh</option>
+            <option>Jammu and Kashmir</option>
+            <option>Jharkhand</option>
+            <option>Karnataka</option>
+            <option>Kerala</option>
+            <option>Madhya Pradesh</option>
+            <option>Maharashtra</option>
+            <option>Manipur</option>
+            <option>Meghalaya</option>
+            <option>Mizoram</option>
+            <option>Nagaland</option>
+            <option>Odisha</option>
+            <option>Puducherry</option>
+            <option>Punjab</option>
+            <option>Sikkim</option>
+            <option>Tamil Nadu</option>
+            <option>Telangana</option>
+            <option>Tripura</option>
+            <option>Uttar Pradesh</option>
+            <option>Uttarakhand</option>
+            <option>West Bengal</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Crop</label>
+          <select name="crop" required>
+            <option>Arecanut</option>
+            <option>Arhar/Tur</option>
+            <option>Bajra</option>
+            <option>Banana</option>
+            <option>Barley</option>
+            <option>Black pepper</option>
+            <option>Cardamom</option>
+            <option>Cashewnut</option>
+            <option>Castor seed</option>
+            <option>Coconut</option>
+            <option>Coriander</option>
+            <option>Cotton(lint)</option>
+            <option>Cowpea(Lobia)</option>
+            <option>Dry chillies</option>
+            <option>Garlic</option>
+            <option>Ginger</option>
+            <option>Gram</option>
+            <option>Groundnut</option>
+            <option>Guar seed</option>
+            <option>Horse-gram</option>
+            <option>Jowar</option>
+            <option>Jute</option>
+            <option>Khesari</option>
+            <option>Linseed</option>
+            <option>Maize</option>
+            <option>Masoor</option>
+            <option>Mesta</option>
+            <option>Moong(Green Gram)</option>
+            <option>Moth</option>
+            <option>Niger seed</option>
+            <option>Oilseeds total</option>
+            <option>Onion</option>
+            <option>Other Rabi pulses</option>
+            <option>Other Cereals</option>
+            <option>Other Kharif pulses</option>
+            <option>Other Summer Pulses</option>
+            <option>Peas & beans (Pulses)</option>
+            <option>Potato</option>
+            <option>Ragi</option>
+            <option>Rapeseed & Mustard</option>
+            <option>Rice</option>
+            <option>Safflower</option>
+            <option>Sannhamp</option>
+            <option>Sesamum</option>
+            <option>Small millets</option>
+            <option>Soyabean</option>
+            <option>Sugarcane</option>
+            <option>Sunflower</option>
+            <option>Sweet potato</option>
+            <option>Tapioca</option>
+            <option>Tobacco</option>
+            <option>Turmeric</option>
+            <option>Urad</option>
+            <option>Wheat</option>
+            <option>other oilseeds</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Year</label>
+          <input type="number" name="year" min="1997" max="2020" required placeholder="e.g., 2019">
+        </div>
+        <div class="field">
+          <label>Season</label>
+          <select name="season" required>
+            <option>Autumn</option>
+            <option>Kharif</option>
+            <option>Rabi</option>
+            <option>Summer</option>
+            <option>Whole Year</option>
+            <option>Winter</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Cultivation Area (Hectares)</label>
+          <input type="number" step="0.1" name="area" min="0.5" max="50808100" required placeholder="1000">
+        </div>
+        <div class="field">
+          <label>Annual Rainfall (mm)</label>
+          <input type="number" step="1" name="rainfall" min="301" max="6553" required placeholder="1200">
+        </div>
+        <div class="field">
+          <label>Fertilizer Used (kg)</label>
+          <input type="number" step="1" name="fertilizer" min="54" max="4835406877" required placeholder="500">
+        </div>
+        <div class="field">
+          <label>Pesticide Used (kg)</label>
+          <input type="number" step="0.01" name="pesticide" min="0.09" max="15750511" required placeholder="25">
+        </div>
+      </div>
+      <div class="field">
+        <label>Production (tonnes)</label>
+        <input type="number" step="0.1" name="production" min="0" max="6326000000" required placeholder="560">
+      </div>
+      <div class="submit">
+        <button class="btn btn-primary-orange" type="submit">Estimate Production</button>
+      </div>
+    </form>
+  </div>
+
+  <div>
+    <div class="result-card">
+      <div class="label">
+        <span class="dot orange"></span> ESTIMATED YIELD
+      </div>
+      {% if result %}
+        <div class="value">{{ "{:,.2f}".format(result) }} kg</div>
+        <p class="desc">Custom yield based on your resource, environmental and soil characteristics.</p>
+      {% else %}
+        <div class="value">—</div>
+        <p class="desc">Enter your field details and click 'Estimate Production' to see the yield prediction.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

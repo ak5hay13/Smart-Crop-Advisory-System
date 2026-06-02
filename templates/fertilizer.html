@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block title %}Fertilizer Advisor{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+  <div class="form-container">
+    <div class="form-header">
+      <div class="form-header-icon blue">🧪</div>
+      <div>
+        <h1 class="form-title">Fertilizer Advisor</h1>
+        <p class="form-subtitle">Select region, soil type and crop to get fertilizer suggestions.</p>
+      </div>
+    </div>
+    <form method="POST">
+      <div class="form-grid">
+        <div class="field">
+          <label>District</label>
+          <select name="district" required>
+            <option>Kolhapur</option>
+            <option>Pune</option>
+            <option>Sangli</option>
+            <option>Satara</option>
+            <option>Solapur</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Soil Type</label>
+          <select name="soil" required>
+            <option>Black</option>
+            <option>Dark Brown</option>
+            <option>Light Brown</option>
+            <option>Medium Brown</option>
+            <option>Red</option>
+            <option>Reddish Brown</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Crop Type</label>
+          <select name="crop" required>
+            <option>Cotton</option>
+            <option>Ginger</option>
+            <option>Gram</option>
+            <option>Grapes</option>
+            <option>Groundnut</option>
+            <option>Jowar</option>
+            <option>Maize</option>
+            <option>Masoor</option>
+            <option>Moong</option>
+            <option>Rice</option>
+            <option>Soybean</option>
+            <option>Sugarcane</option>
+            <option>Tur</option>
+            <option>Turmeric</option>
+            <option>Urad</option>
+            <option>Wheat</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Soil Composition</label>
+        <div class="form-grid">
+          <div class="field">
+            <label>Nitrogen</label>
+            <input type="number" name="nitrogen" min="20" max="150" required placeholder="10">
+          </div>
+          <div class="field">
+            <label>Phosphorous</label>
+            <input type="number" name="phosphorus" min="10" max="90" required placeholder="10">
+          </div>
+          <div class="field">
+            <label>Potassium</label>
+            <input type="number" name="potassium" min="5" max="150" required placeholder="10">
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Conditions</label>
+        <div class="form-grid">
+          <div class="field">
+            <label>Soil pH Level</label>
+            <input type="number" step="0.1" name="ph" min="5.5" max="8.5" required placeholder="6.5">
+          </div>
+          <div class="field">
+            <label>Rainfall (mm)</label>
+            <input type="number" name="rainfall" min="300" max="1700" required placeholder="500">
+          </div>
+          <div class="field">
+            <label>Temperature (°C)</label>
+            <input type="number" name="temperature" min="10" max="40" required placeholder="26">
+          </div>
+        </div>
+      </div>
+      <div class="submit">
+        <button class="btn btn-primary-blue" type="submit">Find Fertilizer</button>
+      </div>
+    </form>
+  </div>
+
+  <div>
+    <div class="result-card">
+      <div class="label">
+        <span class="dot blue"></span> RECOMMENDED FERTILIZER
+      </div>
+      {% if result %}
+        <div class="value">{{ result }}</div>
+        <p class="desc">Calculated based on nutrient deficiency and soil characteristics.</p>
+      {% else %}
+        <div class="value">—</div>
+        <p class="desc">Enter your soil details and click 'Find Fertilizer' to get a recommendation.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

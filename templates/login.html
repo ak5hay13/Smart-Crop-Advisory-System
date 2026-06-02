@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="form">
+  <div class="title">AgriMed</div>
+  <div class="subtitle">Login to continue</div>
+  <form action="/login" method="POST">
+    <div class="field">
+      <label>Username</label>
+      <input type="text" name="username" required placeholder="Enter username">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" name="password" required placeholder="Enter password">
+    </div>
+    <div class="submit">
+      <button class="btn btn-primary-green" type="submit">Login</button>
+    </div>
+  </form>
+  <div style="margin-top:16px; text-align: center; color: var(--muted); font-size: 14px;">
+    New here? <a href="/register" style="color: var(--primary-green); text-decoration: none; font-weight: 600;">Create an account</a>
+  </div>
+</div>
+{% endblock %}
